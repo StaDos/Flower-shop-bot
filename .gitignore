@@ -2,3 +2,10 @@
 # Environment
 .env
 *.json
+venv/
+__pycache__/
+*.log
+*.db
+tmp/
+screenshots/
+*.zip
