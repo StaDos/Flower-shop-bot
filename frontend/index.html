@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Квітуча Мрія – Магазин</title>
+    <!-- Іконки сайту: нове зелене лого «КМ» (версія в URL скидає кеш браузера) -->
+    <link rel="icon" type="image/png" sizes="64x64" href="/images/favicon.png?v=6">
+    <link rel="apple-touch-icon" sizes="192x192" href="/images/logo-192.png?v=6">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+    <!-- ===== Шапка ===== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand" id="shopTitle">
+                <img class="brand-mark" src="/images/logo.png?v=6" alt="Квітуча Мрія" width="38" height="38">
+                <div class="brand-text">
+                    <h1>Квітуча Мрія</h1>
+                    <span class="subtitle">квіти, що дарують радість</span>
+                </div>
+            </div>
+
+            <!-- Десктоп: текстові посилання в один рядок -->
+            <nav class="nav-links">
+                <a onclick="openContentModal('about')">Про нас</a>
+                <a onclick="openReviewsModal()">Відгуки</a>
+                <a onclick="openContentModal('care')">Догляд</a>
+                <a onclick="openContentModal('contacts')">Контакти</a>
+                <a onclick="openContentModal('delivery')">Оплата</a>
+            </nav>
+
+            
+
+            <!-- Кошик у шапці -->
+            <button class="header-cart" id="headerCartBtn" onclick="openCartFromHeader()"
+                aria-label="Кошик" title="Кошик (довге натискання — мої замовлення)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="20" r="1.4" />
+                    <circle cx="18" cy="20" r="1.4" />
+                    <path d="M2.5 3h2.2l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 7H6" />
+                </svg>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+
+            <!-- Мобільний бургер -->
+            <button class="burger" id="burgerBtn" aria-label="Меню" aria-expanded="false"
+                onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- Випадаюче меню (мобільний) -->
+        <nav class="mobile-menu" id="mobileMenu">
+            <a onclick="menuAction('about')">📖 Про нас</a>
+            <a onclick="menuAction('reviews')">💬 Відгуки</a>
+            <a onclick="menuAction('care')">🌿 Догляд за квітами</a>
+            <a onclick="menuAction('contacts')">📞 Контакти</a>
+            <a onclick="menuAction('delivery')">🚚 Оплата і доставка</a>
+        </nav>
+    </header>
+    
+
+    <!-- Секція «Що цвіте зараз» (тільки для статусу blooming) -->
+    <div id="bloomingSection" style="display: none;">
+        <div class="section-head">
+            <h2>🌸 Що цвіте зараз</h2>
+        </div>
+        <div id="bloomingCatalog" class="catalog"></div>
+    </div>
+
+    <!-- Фільтри категорій -->
+    <div class="categories" id="categories">
+        <button class="cat-btn active" data-cat="all">Усі</button>
+        <!-- Категорії будуть додані динамічно з JS -->
+    </div>
+
+    <!-- Основний каталог -->
+    <div class="section-head">
+        <h2>Каталог рослин</h2>
+        <span class="count" id="catalogCount"></span>
+    </div>
+
+    <div id="catalog" class="catalog"></div>
+
+    <!-- Модальне товару -->
+    <div class="modal-overlay" id="productModal" onclick="closeProductModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeProductModal()">&times;</span>
+            <div class="modal-img-wrap" id="modalImgWrap">
+                <img id="modalImg" class="modal-img" src="" alt="">
+                <div class="thumb-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21V11" />
+                        <path d="M12 11c0-3.5 2.5-6 6-6 0 3.5-2.5 6-6 6z" />
+                        <path d="M12 14c0-2.8-2-4.8-4.8-4.8 0 2.8 2 4.8 4.8 4.8z" />
+                        <path d="M7 21h10" />
+                    </svg>
+                    <span>Фото відсутнє</span>
+                </div>
+            </div>
+            <div class="photo-gallery" id="secondPhotoContainer" style="display:none;">
+                <img id="secondPhoto" class="second-photo" src="" alt="Квітуча рослина"
+                    onclick="this.requestFullscreen()">
+            </div>
+            <h2 id="modalTitle" class="modal-title"></h2>
+            <p id="modalCategory" class="modal-category"></p>
+            <div id="modalStatus" class="product-status"></div>
+            <div id="modalDesc" class="modal-desc"></div>
+            <h3 id="modalPrice" class="modal-price"></h3>
+            <button id="modalBtnAdd" class="btn-primary">Додати в кошик</button>
+        </div>
+    </div>
+
+    <!-- Модальне для контенту -->
+    <div class="modal-overlay" id="contentModal" onclick="closeContentModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeContentModal()">&times;</span>
+            <h2 id="contentTitle" class="modal-title"></h2>
+            <div id="contentBody" class="content-text"></div>
+        </div>
+    </div>
+
+    <!-- Модальне відгуків -->
+    <div class="modal-overlay" id="reviewsModal" onclick="closeReviewsModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeReviewsModal()">&times;</span>
+            <h2 class="modal-title">💬 Відгуки</h2>
+            <div id="reviewsList" class="content-text" style="max-height: 50vh; overflow-y: auto;"></div>
+            <button class="btn-primary" style="margin-top: 16px;" onclick="showReviewForm()">Залишити відгук</button>
+            <div id="reviewForm" style="display:none; margin-top:16px;">
+                <input type="text" id="reviewName" placeholder="Ваше ім'я"
+                    style="width:100%; padding:10px; margin-bottom:8px;">
+                <textarea id="reviewText" placeholder="Ваш відгук" rows="3"
+                    style="width:100%; padding:10px;"></textarea>
+                <button class="btn-primary" style="margin-top:8px;" onclick="submitReview()">Надіслати</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Чат -->
+    <div class="chat-button" onclick="toggleChat()" title="Запитати ІІ-помічника">
+        <span class="chat-button-icon">💬</span>
+        <span>Помічник</span>
+    </div>
+    <div id="adminButton" class="admin-button" onclick="openBloomingAdmin()" style="display:none;">⚙️</div>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-header-title">
+                <div class="chat-avatar">🌼</div>
+                <div class="chat-header-text">
+                    <span>Помічник</span>
+                    <span class="chat-header-sub">Онлайн · відповідає одразу</span>
+                </div>
+            </div>
+            <span class="chat-close" onclick="toggleChat()">&times;</span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <p><b>Помічник:</b> Вітаю! Чим можу допомогти?</p>
+        </div>
+        <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Запитайте про квіти...">
+            <button onclick="sendMessage()">→</button>
+        </div>
+    </div>
+
+    <!-- Модальне моїх замовлень -->
+    <div class="modal-overlay" id="ordersModal" onclick="closeOrdersModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeOrdersModal()">&times;</span>
+            <h2 class="modal-title">📋 Мої замовлення</h2>
+            <div id="ordersList" class="content-text" style="max-height: 55vh; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- Модальне замовлення -->
+    <div class="order-modal-overlay" id="orderModal">
+        <div class="order-modal-content">
+            <h2>🛒 Оформлення замовлення</h2>
+            <!-- Показується, якщо якогось товару в кошику більше 20 шт -->
+            <div id="cartLimitWarning" class="cart-limit-warning"></div>
+            <!-- Блок «Ваше замовлення»: список товарів з кількістю, сумою
+                 та кнопками редагування. Рендериться з JS (renderOrderSummary). -->
+            <div class="order-summary" id="orderSummary">
+                <div class="order-summary-title">Ваше замовлення</div>
+                <div id="orderSummaryItems"></div>
+                <div class="order-summary-total">
+                    <span>Загальна сума</span>
+                    <span id="orderSummaryTotal">0 грн</span>
+                </div>
+            </div>
+            <input type="text" id="customerName" placeholder="Ваше ім'я" required>
+            <input type="tel" id="customerPhone" placeholder="Телефон" required>
+            <div style="margin: 12px 0;">
+                <label><input type="radio" name="deliveryType" value="pickup" checked onchange="toggleDeliveryFields()">
+                    Самовивіз (Кропивницький)</label>
+                <label><input type="radio" name="deliveryType" value="delivery" onchange="toggleDeliveryFields()">
+                    Доставка (Нова Пошта / Укрпошта)</label>
+            </div>
+            <div id="deliveryAddressBlock" style="display:none;">
+                <input type="text" id="deliveryAddress" placeholder="Місто, відділення або адреса">
+            </div>
+            <button class="btn-submit-order" id="submitOrderBtn" onclick="submitOrder()">Замовити</button>
+            <button class="btn-cancel-order" onclick="closeOrderModal()">Скасувати</button>
+            <!-- Раніше це була окрема плаваюча кнопка; тепер живемо в кошику -->
+            <button type="button" class="btn-clear-cart" onclick="clearCart()">🗑 Очистити кошик</button>
+            <button type="button" class="btn-my-orders" onclick="openOrdersFromCart()">📋 Мої замовлення</button>
+        </div>
+    </div>
+
+    
+
+    
+
+    <div id="bloomingAdmin">
+        <div class="panel">
+            <span class="close-panel" onclick="closeBloomingAdmin()">&times;</span>
+            <h2>Адмінка</h2>
+
+            <div class="admin-tabs">
+                <button class="admin-tab is-active" data-tab="products" onclick="switchAdminTab('products')">📦 Товари</button>
+                <button class="admin-tab" data-tab="blooming" onclick="switchAdminTab('blooming')">🌸 Що цвіте</button>
+                <button class="admin-tab" data-tab="stats" onclick="switchAdminTab('stats')">📊 Статистика</button>
+            </div>
+
+            <!-- Товари: швидка зміна статусу -->
+            <div class="admin-section is-active" id="adminSection-products">
+                <div id="adminProductsList"><p class="stats-empty">⏳ Завантаження...</p></div>
+            </div>
+
+            <!-- Що цвіте зараз -->
+            <div class="admin-section" id="adminSection-blooming">
+                <div id="bloomingList"></div>
+
+                <div class="add-form">
+                    <h3>Додати запис</h3>
+                    <input type="text" id="newBloomingName" placeholder="Назва квітки">
+                    <textarea id="newBloomingDesc" placeholder="Опис (необовязково)" rows="2"></textarea>
+                    <input type="file" id="newBloomingPhoto" accept="image/*" style="padding:8px;">
+                    <button class="btn-add" onclick="addBloomingItem()">➕ Додати</button>
+                </div>
+            </div>
+
+            <!-- Статистика продажів -->
+            <div class="admin-section" id="adminSection-stats">
+                <div class="stats-controls">
+                    <label style="font-size:13px;color:var(--muted);">З:</label>
+                    <input type="date" id="statsFrom">
+                    <label style="font-size:13px;color:var(--muted);">По:</label>
+                    <input type="date" id="statsTo">
+                    <button onclick="loadStats()">Показати</button>
+                </div>
+                <div id="statsResult"><p class="stats-empty">Оберіть період і натисніть «Показати».</p></div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="/app.js"></script>
+    <!-- ===== ІНФОРМАЦІЙНИЙ БЛОК ВНИЗУ ===== -->
+    <section class="bottom-info">
+
+        <!-- Варіант 3: Як ми працюємо -->
+        <div class="info-card">
+            <h3>🌿 Як ми працюємо</h3>
+            <ol class="steps">
+                <li>Обираєте квіти на сайті</li>
+                <li>Ми зв'язуємося для підтвердження</li>
+                <li>Доставляємо (самовивіз або Нова Пошта)</li>
+            </ol>
+        </div>
+
+        <!-- Варіант 1: Відгуки -->
+        <div class="info-card">
+            <h3>💬 Відгуки покупців</h3>
+            <div id="bottomReviews" class="bottom-reviews">
+                <p style="color: var(--muted);">Завантаження...</p>
+            </div>
+            <button class="btn-show-reviews" onclick="openReviewsModal()">Залишити відгук</button>
+        </div>
+
+        <!-- Варіант 4: Контакти + Графік -->
+        <div class="info-card">
+            <h3>📞 Контакти</h3>
+            <p>
+                Телефон: <a href="tel:+380668119974" class="contact-link">+380 66 811 99 74</a><br>
+                Telegram: <a href="https://t.me/Shdow_Key" target="_blank" rel="noopener" class="contact-link">@Shdow_Key</a><br>
+                Графік: 9:00 – 20:00 (щодня)
+            </p>
+        </div>
+
+        <!-- Варіант 5: Підписка -->
+        <div class="info-card">
+            <h3>🔔 Дізнавайтеся першими</h3>
+            <p>Про нові надходження та акції.</p>
+            <form class="subscribe-form" id="subscribeForm">
+                <input type="text" id="subscribeInput" placeholder="Ваш Telegram або телефон" required>
+                <button type="submit">Підписатися</button>
+            </form>
+        </div>
+
+    </section>
+    <!-- ===== ФУТЕР ===== -->
+        <footer class="site-footer">
+            <p>Зроблено власними силами 🌿 з любов'ю до квітів</p>
+            <p class="footer-year">© 2026 Квітуча Мрія</p>
+        </footer>
+</body>
+
+</html>

@@ -1,0 +1,11 @@
+--2026-07-23 09:20:34--  https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80
+Resolving images.unsplash.com (images.unsplash.com)... 2a04:4e42:6b::720, 199.232.174.208
+Connecting to images.unsplash.com (images.unsplash.com)|2a04:4e42:6b::720|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 5820517 (5.6M) [image/jpeg]
+Saving to: ‘frontend/images/test.jpg’
+
+frontend/images/tes   0%[                    ]       0  --.-KB/s               frontend/images/tes 100%[===================>]   5.55M  --.-KB/s    in 0.1s    
+
+2026-07-23 09:20:35 (44.2 MB/s) - ‘frontend/images/test.jpg’ saved [5820517/5820517]
+
