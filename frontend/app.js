@@ -232,16 +232,7 @@
         const actionHTML = buyable
             ? `<button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCart(${p.id}, '${safeName}', ${p.price})">Додати</button>`
             : `<button class="add-to-cart-btn" disabled aria-disabled="true">${disabledButtonLabel(p.status)}</button>`;
-        const qtyHTML = buyable
-            ? `<div class="quantity-row" onclick="event.stopPropagation()">
-                <button class="qty-btn" onclick="changeQty(${p.id}, -1, '${safeName}', ${p.price})">−</button>
-                <span class="qty-value" id="qty_${p.id}">${cart[p.id] ? cart[p.id].count : 0}</span>
-                <button class="qty-btn${cart[p.id] && cart[p.id].count >= MAX_ITEM_QTY ? ' is-disabled' : ''}"
-                    id="plus_${p.id}"
-                    aria-disabled="${cart[p.id] && cart[p.id].count >= MAX_ITEM_QTY ? 'true' : 'false'}"
-                    onclick="changeQty(${p.id}, 1, '${safeName}', ${p.price})">+</button>
-            </div>`
-            : '';
+        
         card.innerHTML = `
             <div class="thumb${p.image_url ? '' : ' is-empty'}">
                 <img alt="${p.name}" loading="lazy">
@@ -252,9 +243,6 @@
             <div class="status-qty-row">
                 <div class="status-wrap">
                     ${statusBadgeHTML(p.status, '')}
-                </div>
-                <div class="qty-wrap">
-                    ${qtyHTML}
                 </div>
             </div>
             ${actionHTML}
