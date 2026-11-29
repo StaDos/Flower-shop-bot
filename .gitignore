@@ -9,3 +9,7 @@ __pycache__/
 tmp/
 screenshots/
 *.zip
+.skales-backup/
+backups/
+*.bak
+*.html.bak
