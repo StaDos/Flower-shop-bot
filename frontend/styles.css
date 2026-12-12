@@ -78,7 +78,7 @@
             content: '';
             position: fixed;
             inset: 0;
-            background: rgba(244, 251, 248, 0.4); /* 90% непрозорості */
+            background: rgba(244, 251, 248, 0.3); /* 90% непрозорості */
             z-index: -1;
             pointer-events: none;
         }
@@ -513,7 +513,7 @@
             width: 100%;
             aspect-ratio: 4 / 3;
             background: var(--placeholder-bg);
-            border-radius: var(--r-sm);
+            border-radius: 0;
             overflow: hidden;
             margin-bottom: 12px;
         }
