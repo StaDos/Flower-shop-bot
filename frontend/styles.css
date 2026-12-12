@@ -78,7 +78,7 @@
             content: '';
             position: fixed;
             inset: 0;
-            background: rgba(244, 251, 248, 0.2); /* 90% непрозорості */
+            background: rgba(244, 251, 248, 0.4); /* 90% непрозорості */
             z-index: -1;
             pointer-events: none;
         }
@@ -390,32 +390,36 @@
             gap: 8px;
             justify-content: center;
         }
+	/* Звичайна (неактивна) кнопка */
+	.cat-btn {
+   	padding: 8px 16px;
+    	border-radius: 0;           /* Як ти хотів - без закруглень */
+    	border: 1px solid #3d544f;  /* Темна рамка в тон фону */
+    	background: #54726c;        /* Твій темний фон */
+    	color: #ffffff;             /* Білий текст */
+    	font-family: inherit;
+    	font-weight: 700;
+    	font-size: 16px;
+    	cursor: pointer;
+    	transition: all 0.2s ease;
+    	white-space: nowrap;
+	}
 
-        .cat-btn {
-            padding: 8px 16px;
-            border-radius: 0;
-            border: 1px solid var(--line);
-            background: #54726c;
-            color: var(--ink-2);
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
+	/* При наведенні мишки (щоб було видно, що кнопка клікабельна) */
+	.cat-btn:hover {
+    	background: #45605b;        /* Трохи темніший фон */
+    	border-color: #ffffff;      /* Біла рамка для виділення */
+	}
 
-        .cat-btn:hover {
-            border-color: var(--brand-purple);
-            color: var(--brand-purple);
-        }
+	/* Активна кнопка (вибрана категорія) */
+	.cat-btn.active {
+    	background: #2d403c;        /* Ще темніший фон для контрасту */
+    	border-color: #ffffff;      /* Біла рамка */
+    	color: #ffffff;             /* Білий текст */
+    	box-shadow: 0 0 8px rgba(0, 0, 0, 0.3); /* Легка тінь, щоб виділялась */
+	}
 
-        .cat-btn.active {
-            background: #54726c;
-            border-color: #54726c;
-            color: #fff;
-        }
-
+     
         /* ---------- Каталог ---------- */
         .catalog {
             max-width: var(--maxw);
