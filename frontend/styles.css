@@ -374,9 +374,10 @@
         }
 
         .section-head .count {
-            font-size: 14px;
-            color: var(--muted);
+            font-size: 15px;
+            color: #111111;
             text-align: center;
+	font-weight: 600;
         }
 
         .categories {
