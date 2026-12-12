@@ -54,8 +54,12 @@
         }
 
         body {
+            background-image: url('/images/fon.jpeg');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            background-color: var(--bg);
             font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg);
             color: var(--ink);
             padding: 0 16px 96px;
             min-height: 100vh;
@@ -68,13 +72,25 @@
             font-weight: 600;
             letter-spacing: -0.3px;
         }
+        
+        /* Додаємо білу "вуаль", щоб картки не зливалися з фоном */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(244, 251, 248, 0.2); /* 90% непрозорості */
+            z-index: -1;
+            pointer-events: none;
+        }
+        
         /* ---------- Шапка ---------- */
         .site-header {
             position: sticky;
             top: 0;
             z-index: 900;
-            background: rgba(255, 255, 255, 0.96);
+            background: rgba(255, 255, 255, 0.75);
             backdrop-filter: saturate(140%) blur(8px);
+            -webkit-backdrop-filter: saturate(140%) blur(12px);
             border-bottom: 1px solid var(--line);
             margin: 0 -16px 0;
             padding: 0 16px;
@@ -105,7 +121,7 @@
                інакше прямокутний логотип стискається у квадрат і стає дрібним. */
             width: 52px;
             height: 38px;
-            border-radius: 10px;
+            border-radius: 4px;
             display: block;
             /* contain, а не cover: малюнок не обрізається по краях */
             object-fit: contain;
@@ -149,7 +165,7 @@
             background: linear-gradient(160deg, #1E8A64 0%, #2BAE7E 55%, #5CD4A8 100%);
             color: #fff;
             border: 1px solid #4A35B8;
-            border-radius: 999px;
+            border-radius: 0;
             padding: 9px 16px;
             font-size: 13px;
             font-weight: 700;
@@ -269,7 +285,7 @@
             height: 40px;
             padding: 0 9px;
             background: transparent;
-            border: 1px solid var(--line);
+            border: none;
             border-radius: var(--r-sm);
             cursor: pointer;
             flex: 0 0 auto;
@@ -337,7 +353,7 @@
         /* ---------- Заголовок розділу ---------- */
         .section-head {
             max-width: var(--maxw);
-            margin: 24px auto 0;
+            margin: 26px auto 0;
             padding: 24px 0 16px;
             display: flex;
             flex-direction: column;
@@ -348,10 +364,11 @@
         }
 
         .section-head h2 {
-            font-size: 26px;
+            font-size: 28px;
             font-weight: 700;
             letter-spacing: -0.4px;
-            color: var(--ink);
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
             text-align: center;
             margin: 0;
         }
@@ -376,13 +393,13 @@
 
         .cat-btn {
             padding: 8px 16px;
-            border-radius: 999px;
+            border-radius: 0;
             border: 1px solid var(--line);
-            background: var(--surface);
+            background: #54726c;
             color: var(--ink-2);
             font-family: inherit;
-            font-weight: 600;
-            font-size: 13px;
+            font-weight: 700;
+            font-size: 16px;
             cursor: pointer;
             transition: all 0.2s;
             white-space: nowrap;
@@ -394,8 +411,8 @@
         }
 
         .cat-btn.active {
-            background: var(--brand-purple);
-            border-color: var(--brand-purple);
+            background: #54726c;
+            border-color: #54726c;
             color: #fff;
         }
 
@@ -409,12 +426,12 @@
         }
 
         .product-card {
-            background: rgba(255, 255, 255, 0.75);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(30, 138, 100, 0.1);
+            background: rgba(255, 255, 255, 0.70);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
             animation: fadeInUp 0.4s ease backwards;
-            border-radius: var(--r-md);
+            border-radius: 0;
             padding: 10px 10px 12px;
             display: flex;
             flex-direction: column;
@@ -1078,7 +1095,7 @@
             height: 52px;
             padding: 0 20px 0 16px;
             gap: 9px;
-            border-radius: 26px;
+            border-radius: 16px;
             background: linear-gradient(160deg, #fe4da3f8 0%, #3cffefae 5%, #ff6bf3 100%);
             color: #1d1a1a;
             border: none;
@@ -1987,10 +2004,15 @@
 .info-card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--r-md);
+    border-radius: 0;
     padding: 20px;
     box-shadow: var(--shadow-sm);
     transition: box-shadow 0.2s ease, transform 0.2s ease;
+    background: rgba(255, 255, 255, 0.65); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
 }
 
 .info-card:hover {
@@ -2170,9 +2192,11 @@
     padding: 24px 16px;
     text-align: center;
     border-top: 1px solid var(--line);
-    color: var(--muted);
+    background: rgba(0, 0, 0, 0.4);
+    color: #ffffff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 2;
 }
 
 .site-footer p {
