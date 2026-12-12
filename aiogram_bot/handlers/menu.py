@@ -9,7 +9,7 @@ from config import MAIN_BOT_TOKEN
 router = Router()
 
 # URL веб-додатку (заміни на свій після деплою)
-WEBAPP_URL = "https://твій-домен.com"  # <-- ЗАМІНИ
+WEBAPP_URL = "https://77.216.135.133.nip.io"  # <-- ЗАМІНИ
 
 # Посилання на канал
 CHANNEL_URL = "https://t.me/kvitucha_mriya_info"  # <-- ЗАМІНИ

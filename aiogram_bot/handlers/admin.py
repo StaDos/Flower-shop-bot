@@ -246,7 +246,7 @@ async def add_confirm(callback: types.CallbackQuery, state: FSMContext, bot: Bot
                 file_name = f"product_{product_id}.jpg"
                 # Определяем корень проекта (на уровень выше, чем папка, где запущен бот)
                 # __file__ - это путь к текущему файлу.
-                base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+                base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
                 # Заходим в корневую папку frontend/images
                 images_dir = os.path.join(base_dir, 'frontend', 'images')
                 file_path = os.path.join(images_dir, file_name)
